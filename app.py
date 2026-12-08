@@ -1,8 +1,9 @@
-from flask import Flask,request,render_template,request
+from flask import Flask,request,render_template,request,redirect,url_for,flash
 # from uuid import UUID
 
 app = Flask(__name__)
 
+app.secret_key = "change-this-in-prod"
 
 @app.route("/")
 def home():
@@ -20,17 +21,23 @@ def contact():
         email = request.form.get("email","").strip()  #method 2 is recommanded
         age = request.form.get("age","").strip() 
         if not name:
-            return "Name is required"
+            flash("name is required !","danger")
+            return redirect(url_for("contact"))
         if not email:
-            return "email is required"
+            flash("email is required !","danger")
+            return redirect(url_for("contact"))
         if not age:
-            return "age is required"
+            flash("age is required !","danger")
+            return redirect(url_for("contact"))
         if not age.isdigit():
             return "age must be a number"
         age = int(age)
-        return "Registration successful"
+        flash("Registration successful !","success")
     return render_template("contact.html.j2")
 
+@app.route("/reg-success")
+def success():
+    return "redirect successful"
 
 if __name__ == "__main__":
     app.run(debug=True)

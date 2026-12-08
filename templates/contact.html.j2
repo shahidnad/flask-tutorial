@@ -2,4 +2,21 @@
 {% block content  %}
   <h2>welcome to flask course</h2>
   <p>this is contact page</p>
+  <form action="/contact" method="POST">
+    <div>
+      <label>Name: </label>
+      <input type="text" name="name" placeholder="Enter your name">
+    </div>
+    <div>
+      <label>Email: </label>
+      <input type="email" name="email" placeholder="Enter your email">
+    </div>
+    <div>
+      <label>age: </label>
+      <input type="number" name="age" placeholder="Enter your age">
+    </div>
+    <button type="submit">Register</button>
+  </form>
+
+  <div>{{name}}</div>
 {% endblock %}

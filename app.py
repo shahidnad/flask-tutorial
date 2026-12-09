@@ -1,9 +1,27 @@
-from flask import Flask,request,render_template,request,redirect,url_for,flash
+from flask import Flask,request,render_template,request,redirect,url_for,flash,session
 # from uuid import UUID
 
 app = Flask(__name__)
 
 app.secret_key = "change-this-in-prod"
+
+@app.route("/login")
+def login():
+    session["username"] = "Mohit"
+    return "Login successful!"
+
+@app.route("/dashboard")
+def dashboard():
+    username = session.get("username")
+    if not username:
+        return "please login first"
+    return f"Welcome, {username}"
+
+
+@app.route("/logout")
+def logout():
+    session.pop("username",None)
+    return "Logged out!"
 
 @app.errorhandler(404)
 def page_not_found(error):
@@ -13,11 +31,6 @@ def page_not_found(error):
 def internal_server_error(error):
     return render_template("500.html"),500
 
-
-@app.route("/test")
-def test():
-    result = 10/0
-    return str(result)
 
 @app.route("/")
 def home():
